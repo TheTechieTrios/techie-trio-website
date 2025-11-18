@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { 
   CheckCircle, 
@@ -64,7 +64,8 @@ const categories = [
   'Social Media & Ads'
 ]
 
-export default function BookServicePage() {
+// Separate component that uses useSearchParams
+function BookServiceContent() {
   const searchParams = useSearchParams()
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedServices, setSelectedServices] = useState<string[]>([])
@@ -93,7 +94,7 @@ export default function BookServicePage() {
       setSelectedServices([serviceId])
       
       // Scroll to form on mobile
-      if (window.innerWidth < 768) {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
         setTimeout(() => {
           document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })
         }, 500)
@@ -180,7 +181,7 @@ export default function BookServicePage() {
     })
 
     const formPayload = {
-      access_key: "a30f90e0-00f7-46e0-adb4-8c79ff2f95d8", // Replace with your actual key
+      access_key: "a30f90e0-00f7-46e0-adb4-8c79ff2f95d8",
       subject: `New Booking from ${formData.name}`,
       from_name: formData.name,
       
@@ -721,5 +722,18 @@ export default function BookServicePage() {
         }
       `}</style>
     </main>
+  )
+}
+
+// Main export with Suspense wrapper
+export default function BookServicePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-white text-xl">Loading...</div>
+      </div>
+    }>
+      <BookServiceContent />
+    </Suspense>
   )
 }
