@@ -62,18 +62,7 @@ const team = [
       email: 'Chetangaur966@gmail.com'
     }
   },
-  {
-    name: 'Tanmay Panchal',
-    role: 'Creative writer & Cinematographer',
-    image: '/team/2.jpg',
-    bio: 'I craft stories and visuals that blend imagination, emotion, and cinematic artistry.',
-    social: {
-      linkedin: 'https://linkedin.com',
-      instagram: 'https://twitter.com',
-      phonecall: 'https://github.com',
-      email: 'chetan@techietrio.com'
-    }
-  },
+ 
   {
     name: 'Anurag Agarwal',
     role: 'Editor & Social Media Manager',
